@@ -19,6 +19,9 @@
             font-family: Arial, sans-serif;
             background: #eff3f8;
             color: #172435;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         .site-header {
@@ -63,15 +66,34 @@
 
         .site-content {
             max-width: 1240px;
-            margin: auto;
+            width: 100%;
+            margin: 0 auto;
             padding: 70px 24px;
+            flex: 1;
         }
 
         .site-footer {
-            text-align: center;
+            background: #111827;
             color: #94a3b8;
+            text-align: center;
             font-size: 14px;
-            padding: 30px;
+            padding: 26px 24px;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .site-footer p {
+            margin: 6px 0;
+        }
+
+        .footer-author {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .footer-tech {
+            font-size: 13px;
+            color: #94a3b8;
         }
     </style>
 
@@ -116,7 +138,15 @@
     </main>
 
     <footer class="site-footer">
-        Python · Django · TensorFlow · Keras · SQLite
+
+        <p class="footer-author">
+            © 2026 IntelliSystem | Ірина Павленко
+        </p>
+
+        <p class="footer-tech">
+            Python · Django · TensorFlow · Keras · SQLite
+        </p>
+
     </footer>
 
 </body>
