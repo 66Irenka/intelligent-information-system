@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Головна | IntelliSystem{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-label {
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .home-heading {
+        font-size: 42px;
+        line-height: 1.2;
+        margin: 0 0 20px;
+    }
+
+    .home-description {
+        color: #64748b;
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 850px;
+    }
+
+    .module-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 50px;
+    }
+
+    .module-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .module-number {
+        color: #2563eb;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .module-card h2 {
+        font-size: 25px;
+        margin: 22px 0 12px;
+    }
+
+    .module-card p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    .module-button {
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        padding: 14px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: auto;
+    }
+
+    .module-button:hover {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .admin-card {
+        grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+        .module-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .home-heading {
+            font-size: 32px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="home-label">
+    INTELLIGENT INFORMATION SYSTEM
+</div>
+
+<h1 class="home-heading">
+    Інтелектуальна інформаційна система
+</h1>
+
+<p class="home-description">
+    Вебсистема для збору, обробки та інтелектуального
+    аналізу даних із використанням сучасних
+    технологій веброзробки та машинного навчання.
+</p>
+
+<div class="module-grid">
+
+    <section class="module-card">
+
+        <span class="module-number">
+            DATA COLLECTION / 01
+        </span>
+
+        <h2>Опитування</h2>
+
+        <p>
+            Проведення опитувань, голосування,
+            збір відповідей користувачів та
+            перегляд результатів.
+        </p>
+
+        <a href="/polls/" class="module-button">
+            Перейти до опитувань
+        </a>
+
+    </section>
+
+    <section class="module-card">
+
+        <span class="module-number">
+            MACHINE LEARNING / 02
+        </span>
+
+        <h2>Нейронна мережа</h2>
+
+        <p>
+            Розпізнавання рукописних цифр від 0 до 9
+            за допомогою нейронної мережі,
+            навченої на наборі даних MNIST.
+        </p>
+
+        <a href="/neural-network/" class="module-button">
+            Розпізнати цифру
+        </a>
+
+    </section>
+
+    <section class="module-card admin-card">
+
+        <span class="module-number">
+            SYSTEM MANAGEMENT / 03
+        </span>
+
+        <h2>Адміністрування</h2>
+
+        <p>
+            Керування користувачами, опитуваннями,
+            варіантами відповідей та даними системи.
+        </p>
+
+        <a href="{% url 'admin:index' %}" class="module-button">
+            Панель адміністрування
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

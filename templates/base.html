@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IntelliSystem{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eff3f8;
+            color: #172435;
+        }
+
+        .site-header {
+            background: #111827;
+            padding: 22px 0;
+        }
+
+        .site-nav {
+            max-width: 1240px;
+            margin: auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .site-logo {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .site-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+        }
+
+        .site-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .site-links a:hover,
+        .site-links a.active {
+            color: white;
+        }
+
+        .site-content {
+            max-width: 1240px;
+            margin: auto;
+            padding: 70px 24px;
+        }
+
+        .site-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            padding: 30px;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="site-nav">
+
+            <a href="{% url 'home' %}" class="site-logo">
+                IntelliSystem
+            </a>
+
+            <div class="site-links">
+                <a href="{% url 'home' %}"
+                   class="{% if request.path == '/' %}active{% endif %}">
+                    Головна
+                </a>
+
+                <a href="/polls/"
+                   class="{% if '/polls/' in request.path %}active{% endif %}">
+                    Опитування
+                </a>
+
+                <a href="/neural-network/"
+                   class="{% if '/neural-network/' in request.path %}active{% endif %}">
+                    Нейронна мережа
+                </a>
+
+                <a href="{% url 'admin:index' %}">
+                    Адміністрування
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="site-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        Python · Django · TensorFlow · Keras · SQLite
+    </footer>
+
+</body>
+</html>
