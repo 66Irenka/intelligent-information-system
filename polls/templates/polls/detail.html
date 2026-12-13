@@ -1,0 +1,46 @@
+
+{% extends "polls/base.html" %}
+
+{% block title %}Голосування | IntelliSystem{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="eyebrow">ONLINE VOTING</span>
+    <h1>Голосування</h1>
+    <p>Оберіть один із запропонованих варіантів відповіді.</p>
+</section>
+
+<section class="vote-card">
+
+    <h2>{{ question.question_text }}</h2>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+
+    <form action="{% url 'polls:vote' question.id %}" method="post">
+        {% csrf_token %}
+
+        <div class="choices">
+            {% for choice in question.choice_set.all %}
+                <label class="choice">
+                    <input type="radio" name="choice"
+                           value="{{ choice.id }}" required>
+                    <span>{{ choice.choice_text }}</span>
+                </label>
+            {% endfor %}
+        </div>
+
+        <button class="button" type="submit">
+            Проголосувати
+        </button>
+    </form>
+
+    <a class="back-link" href="{% url 'polls:index' %}">
+        ← До списку опитувань
+    </a>
+
+</section>
+
+{% endblock %}

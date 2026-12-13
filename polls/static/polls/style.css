@@ -1,0 +1,591 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Navigation */
+
+.header {
+    background: #0f172a;
+    padding: 20px 0;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+/* Main content */
+
+main {
+    flex: 1;
+    padding-bottom: 60px;
+}
+
+.hero {
+    padding: 60px 0 35px;
+}
+
+.eyebrow {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 17px;
+    max-width: 700px;
+}
+
+/* Poll cards */
+
+.poll-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.poll-card,
+.vote-card {
+    background: #ffffff;
+    padding: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.vote-card {
+    max-width: 750px;
+}
+
+.tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.date {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.button {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.button:hover {
+    background: #1d4ed8;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #64748b;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+/* Voting form */
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.choice:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.choice:has(input:checked) {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+input[type="radio"] {
+    accent-color: #2563eb;
+    width: 18px;
+    height: 18px;
+}
+
+.error {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Results */
+
+.results {
+    margin: 24px 0;
+}
+
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.result-name {
+    font-weight: 600;
+}
+
+.result-count {
+    background: #dbeafe;
+    color: #1d4ed8;
+    min-width: 40px;
+    padding: 5px 12px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.actions .back-link {
+    margin-top: 0;
+}
+
+/* Footer */
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .navigation {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding-top: 35px;
+    }
+
+    .poll-card,
+    .vote-card {
+        padding: 20px;
+    }
+
+    .poll-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   NEURAL NETWORK MODULE
+   ======================================== */
+
+
+/* ========================================
+   NEURAL NETWORK MODULE
+   ======================================== */
+
+.nn-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 24px 0 30px;
+}
+
+.nn-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.nn-card h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+/* Характеристики моделі */
+
+.nn-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.nn-metric {
+    padding: 0 20px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.nn-metric:last-child {
+    border-right: none;
+}
+
+.nn-metric span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.nn-metric strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.nn-metric:last-child strong {
+    color: #2563eb;
+}
+
+/* Завантаження зображення */
+
+.nn-description {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.nn-upload {
+    min-height: 200px;
+    border: 1px dashed #94a3b8;
+    border-radius: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.nn-upload p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.nn-upload img {
+    max-width: 100%;
+    max-height: 160px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.nn-upload input {
+    max-width: 100%;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.nn-upload input::file-selector-button {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+/* Кнопка */
+
+.nn-button {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.nn-button:hover {
+    background: #1d4ed8;
+}
+
+/* Результат */
+
+.nn-result {
+    text-align: center;
+}
+
+.nn-prediction {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.nn-prediction p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.nn-digit {
+    font-size: 100px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #2563eb;
+}
+
+.nn-confidence {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.nn-confidence strong {
+    font-size: 20px;
+    color: var(--confidence-color, #2563eb);
+}
+
+.nn-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    appearance: none;
+    background: #e2e8f0;
+}
+
+.nn-progress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.nn-progress::-webkit-progress-value {
+    background: var(--confidence-color, #2563eb);
+    border-radius: 20px;
+}
+
+.nn-progress::-moz-progress-bar {
+    background: var(--confidence-color, #2563eb);
+}
+
+/* Статуси впевненості */
+
+.nn-high {
+    --confidence-color: #16a34a;
+    --confidence-bg: #f0fdf4;
+}
+
+.nn-medium {
+    --confidence-color: #2563eb;
+    --confidence-bg: #eff6ff;
+}
+
+.nn-moderate {
+    --confidence-color: #d97706;
+    --confidence-bg: #fffbeb;
+}
+
+.nn-low {
+    --confidence-color: #dc2626;
+    --confidence-bg: #fef2f2;
+}
+
+.nn-status,
+.nn-success {
+    background: var(--confidence-bg, #f0fdf4);
+    color: var(--confidence-color, #16a34a);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Стан очікування */
+
+.nn-empty {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #64748b;
+}
+
+.nn-empty span {
+    font-size: 70px;
+    font-weight: 700;
+    color: #cbd5e1;
+}
+
+.nn-empty p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.nn-empty small {
+    color: #94a3b8;
+}
+
+.nn-error {
+    background: #fef2f2;
+    color: #dc2626;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 16px;
+}
+
+/* Технології */
+
+.nn-tech {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* Адаптивність */
+
+@media (max-width: 768px) {
+    .nn-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nn-metrics {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .nn-metric {
+        border-right: none;
+        padding: 0;
+    }
+
+    .nn-card {
+        padding: 20px;
+    }
+
+    .nn-digit {
+        font-size: 80px;
+    }
+}

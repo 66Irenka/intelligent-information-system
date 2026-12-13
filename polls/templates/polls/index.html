@@ -1,0 +1,116 @@
+{% extends "polls/base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="eyebrow">ARTIFICIAL INTELLIGENCE</p>
+    <h1>Розпізнавання рукописних цифр</h1>
+    <p>
+        Завантажте зображення цифри від 0 до 9,
+        щоб нейронна мережа визначила її значення.
+    </p>
+</section>
+
+<div class="nn-layout">
+
+    <div class="nn-card">
+        <h2>Завантаження зображення</h2>
+        <p class="nn-description">
+            Оберіть зображення рукописної цифри.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="nn-upload">
+                <img id="preview" alt="Попередній перегляд"
+                     style="display: none;">
+
+                <p id="upload-text">
+                    Завантажте зображення
+                </p>
+
+                <input type="file"
+                       name="image"
+                       accept="image/*"
+                       id="image-input"
+                       required>
+            </div>
+
+            <button type="submit" class="nn-button">
+                Розпізнати цифру →
+            </button>
+        </form>
+
+        {% if error %}
+            <p class="nn-error">{{ error }}</p>
+        {% endif %}
+    </div>
+
+    <div class="nn-card">
+        <h2>Результат розпізнавання</h2>
+
+        {% if digit is not None %}
+
+            <div class="nn-result">
+                <p>Розпізнана цифра</p>
+
+                <div class="nn-digit">{{ digit }}</div>
+
+                <div class="nn-confidence">
+                    <span>Впевненість моделі</span>
+                    <strong>{{ confidence }}%</strong>
+                </div>
+
+                <progress class="nn-progress"
+                          value="{{ confidence }}"
+                          max="100">
+                </progress>
+
+                <p class="nn-success">
+                    Розпізнавання завершено
+                </p>
+            </div>
+
+        {% else %}
+
+            <div class="nn-empty">
+                <span>?</span>
+                <p>Очікування зображення</p>
+                <small>
+                    Результат з'явиться після розпізнавання
+                </small>
+            </div>
+
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+    const input = document.getElementById("image-input");
+    const preview = document.getElementById("preview");
+    const uploadText = document.getElementById("upload-text");
+
+    input.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                preview.src = event.target.result;
+                preview.style.display = "block";
+                uploadText.style.display = "none";
+            };
+
+            reader.readAsDataURL(file);
+        } else {
+            preview.removeAttribute("src");
+            preview.style.display = "none";
+            uploadText.style.display = "block";
+        }
+    });
+</script>
+
+{% endblock %}

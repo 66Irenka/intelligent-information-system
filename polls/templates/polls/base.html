@@ -1,0 +1,41 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}IntelliSystem{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navigation">
+            <a class="logo" href="{% url 'polls:index' %}">
+                IntelliSystem
+            </a>
+
+            <nav>
+                <a href="{% url 'polls:index' %}">Опитування</a>
+                <a href="{% url 'neural_network:index' %}">Нейронна мережа</a>
+                <a href="/admin/">Адміністрування</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Методи розробки інтелектуальних інформаційних систем</p>
+        <p>КПІ ім. Ігоря Сікорського</p>
+        <p>Павленко Ірина ІП-зп51</p>
+        <p>Всі права захищено</p>
+        <p>2026</p>
+    </footer>
+
+</body>
+</html>

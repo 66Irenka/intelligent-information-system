@@ -1,0 +1,44 @@
+
+{% extends "polls/base.html" %}
+
+{% block title %}Результати | IntelliSystem{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <span class="eyebrow">VOTING RESULTS</span>
+    <h1>Результати голосування</h1>
+    <p>Перегляньте актуальні результати опитування.</p>
+</section>
+
+<section class="vote-card">
+
+    <h2>{{ question.question_text }}</h2>
+
+    <div class="results">
+        {% for choice in question.choice_set.all %}
+            <div class="result-row">
+                <span class="result-name">
+                    {{ choice.choice_text }}
+                </span>
+
+                <span class="result-count">
+                    {{ choice.votes }}
+                </span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="actions">
+        <a class="button" href="{% url 'polls:detail' question.id %}">
+            Голосувати ще раз
+        </a>
+
+        <a class="back-link" href="{% url 'polls:index' %}">
+            ← До списку опитувань
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
