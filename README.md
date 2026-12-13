@@ -146,15 +146,15 @@ intelligent-information-system/
 
 ### Список опитувань
 
-![Polls](screenshots/14-polls-interface.webp)
+![Polls](screenshots/14-polls-interface.png)
 
 ### Голосування
 
-![Voting](screenshots/15-polls-voting.webp)
+![Voting](screenshots/15-polls-voting.png)
 
 ### Результати голосування
 
-![Results](screenshots/16-polls-results.webp)
+![Results](screenshots/16-polls-results.png)
 
 ### Розпізнавання рукописних цифр
 
@@ -184,7 +184,7 @@ intelligent-information-system/
 
 ### Панель адміністрування
 
-![Admin panel](screenshots/03-admin-panel.webp)
+![Admin panel](screenshots/03-admin-panel.png)
 
 ### Створення моделей Question та Choice
 
@@ -196,7 +196,7 @@ intelligent-information-system/
 
 ### Керування опитуваннями
 
-![Question management](screenshots/07-question-created.webp)
+![Question management](screenshots/07-question-created.png)
 
 ## 10. Встановлення та запуск
 
