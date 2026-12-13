@@ -1,0 +1,185 @@
+
+{% extends "polls/base.html" %}
+{% load l10n %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="eyebrow">MACHINE LEARNING / 01</p>
+
+    <h1>Розпізнавання рукописних цифр</h1>
+
+    <p>
+        Інтелектуальний аналіз зображень
+        за допомогою нейронної мережі.
+    </p>
+</section>
+
+<!-- Характеристики моделі -->
+
+<div class="nn-metrics">
+
+    <div class="nn-metric">
+        <span>Фреймворк</span>
+        <strong>TensorFlow</strong>
+    </div>
+
+    <div class="nn-metric">
+        <span>Набір даних</span>
+        <strong>MNIST</strong>
+    </div>
+
+    <div class="nn-metric">
+        <span>Точність на тестових даних</span>
+        <strong>97.72%</strong>
+    </div>
+
+</div>
+
+<div class="nn-layout">
+
+    <!-- Завантаження зображення -->
+
+    <div class="nn-card">
+
+        <h2>Вхідне зображення</h2>
+
+        <p class="nn-description">
+            Завантажте зображення цифри від 0 до 9.
+        </p>
+
+        <form method="post"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            
+<div class="nn-upload">
+
+    <p id="upload-text"
+       {% if image_data %}style="display: none;"{% endif %}>
+        Оберіть зображення для аналізу
+    </p>
+
+    <img id="image-preview"
+         src="{{ image_data|default:'' }}"
+         alt="Вхідне зображення"
+         {% if not image_data %}style="display: none;"{% endif %}>
+
+    {% if image_name %}
+        <small>{{ image_name }}</small>
+    {% endif %}
+
+    <input type="file"
+           id="image-input"
+           name="image"
+           accept="image/*"
+           required>
+
+</div>
+
+
+            <button type="submit" class="nn-button">
+                Розпізнати цифру
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="nn-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Результат аналізу -->
+
+    <div class="nn-card">
+
+        <h2>Результат аналізу</h2>
+
+        {% if digit is not None %}
+
+            <div class="nn-result"
+                 id="prediction-result"
+                 data-confidence="{{ confidence|unlocalize }}">
+
+                <div class="nn-prediction">
+
+                    <p>Прогноз нейронної мережі</p>
+
+                    <div class="nn-digit">
+                        {{ digit }}
+                    </div>
+
+                </div>
+
+                <div class="nn-confidence">
+                    <span>Впевненість моделі</span>
+                    <strong>{{ confidence }}%</strong>
+                </div>
+
+                <progress class="nn-progress"
+                          value="{{ confidence|unlocalize }}"
+                          max="100">
+                </progress>
+
+                <div class="nn-status"
+                     id="confidence-status">
+                    Розпізнавання завершено
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="nn-empty">
+
+                <span>?</span>
+
+                <p>Очікування зображення</p>
+
+                <small>
+                    Результат з'явиться після аналізу
+                </small>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<p class="nn-tech">
+    Python · Django · TensorFlow · Keras · MNIST
+</p>
+
+
+<script>
+    const imageInput = document.getElementById("image-input");
+    const imagePreview = document.getElementById("image-preview");
+    const uploadText = document.getElementById("upload-text");
+
+    imageInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                imagePreview.src = event.target.result;
+                imagePreview.style.display = "block";
+                uploadText.style.display = "none";
+            };
+
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = "none";
+            uploadText.style.display = "block";
+        }
+    });
+</script>
+
+{% endblock %}
